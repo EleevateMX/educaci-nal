@@ -385,7 +385,9 @@ begin
      set current_slide_id = p_slide_id,
          status = case when status = 'ended' then status else 'live' end,
          slide_open = true,
-         show_results = false,
+         -- Actividades sin puntuación muestran resultados en vivo; quiz y V/F
+         -- los ocultan hasta que el docente los revele.
+         show_results = (select type not in ('quiz', 'truefalse') from public.slides where id = p_slide_id),
          show_leaderboard = false,
          slide_started_at = now()
    where id = p_session_id
@@ -659,6 +661,25 @@ begin
 end;
 $$;
 
+-- Reinicia una actividad en la sesión (borra respuestas/preguntas y recalcula puntajes).
+create or replace function public.reset_slide(p_session_id uuid, p_slide_id uuid)
+returns void
+language plpgsql volatile security definer set search_path = public
+as $$
+begin
+  if not public.hosts_session(p_session_id) then
+    raise exception 'forbidden' using errcode = '42501';
+  end if;
+  delete from public.responses where session_id = p_session_id and slide_id = p_slide_id;
+  delete from public.qa_questions where session_id = p_session_id and slide_id = p_slide_id;
+  update public.participants p
+     set score = coalesce((select sum(r.points) from public.responses r where r.participant_id = p.id), 0)
+   where p.session_id = p_session_id;
+  update public.sessions set slide_started_at = now(), slide_open = true
+   where id = p_session_id and current_slide_id = p_slide_id;
+end;
+$$;
+
 -- Clasificación (anfitrión y participantes de la sesión).
 create or replace function public.leaderboard(p_session_id uuid, p_limit int default 10)
 returns table (participant_id uuid, nickname text, score int, rank bigint)
@@ -744,6 +765,7 @@ revoke execute on function public.generate_pin() from public, anon, authenticate
 revoke execute on function public.validate_response(public.slides, jsonb) from public, anon;
 grant execute on function public.start_session(uuid) to authenticated;
 grant execute on function public.go_to_slide(uuid, uuid) to authenticated;
+grant execute on function public.reset_slide(uuid, uuid) to authenticated;
 grant execute on function public.duplicate_presentation(uuid) to authenticated;
 grant execute on function public.join_session(text, text) to authenticated;
 grant execute on function public.submit_response(uuid, uuid, jsonb) to authenticated;

@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
+/* =========================================================================
+   Nuvemeter — tokens de marca (ver docs/brand/manual-de-marca.html)
+   ========================================================================= */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paleta núcleo */
+  --nv-violet: #6a3df0;   /* Violeta Nuvora — primario */
+  --nv-violet-600: #5a2fd9;
+  --nv-teal: #12b5a5;     /* Turquesa Lluvia */
+  --nv-coral: #ff5a73;    /* Coral Atardecer */
+  --nv-sun: #ffb21e;      /* Sol de Mediodía */
+  --nv-sky: #3e9bff;      /* Cielo Abierto */
+  --nv-lime: #7acb3a;     /* Brote */
+  --nv-ink: #16132d;      /* Tinta Nocturna */
+  --nv-mist: #f6f4fd;     /* Niebla */
+
+  /* Semánticos (claro) */
+  --background: #fbfaff;
+  --foreground: #16132d;
+  --card: #ffffff;
+  --card-foreground: #16132d;
+  --muted: #f1eefb;
+  --muted-foreground: #5f5a7a;
+  --border: #e4e0f3;
+  --input: #dcd7ef;
+  --primary: var(--nv-violet);
+  --primary-foreground: #ffffff;
+  --secondary: #ece7ff;
+  --secondary-foreground: #3d2797;
+  --accent: #e2f7f4;
+  --accent-foreground: #0b6f66;
+  --destructive: #e5354f;
+  --ring: #8b67ff;
+  --success: #149b6a;
+
+  /* Serie categórica para gráficas (orden fijo) */
+  --chart-1: #6a3df0;
+  --chart-2: #12b5a5;
+  --chart-3: #ff5a73;
+  --chart-4: #ffb21e;
+  --chart-5: #3e9bff;
+  --chart-6: #7acb3a;
+  --chart-7: #b04bd6;
+  --chart-8: #ff8a3d;
+
+  --radius: 1rem;
+}
+
+.dark {
+  --background: #0f0d22;
+  --foreground: #f2f0fb;
+  --card: #18153a;
+  --card-foreground: #f2f0fb;
+  --muted: #221e48;
+  --muted-foreground: #aaa4cc;
+  --border: #2e2960;
+  --input: #3a3473;
+  --primary: #8a66ff;
+  --primary-foreground: #ffffff;
+  --secondary: #2a2160;
+  --secondary-foreground: #d9ceff;
+  --accent: #10403c;
+  --accent-foreground: #8ff0e4;
+  --destructive: #ff5a73;
+  --ring: #a58aff;
+  --success: #3fd39b;
+
+  --chart-1: #8a66ff;
+  --chart-2: #2fd3c2;
+  --chart-3: #ff7088;
+  --chart-4: #ffc24d;
+  --chart-5: #66b0ff;
+  --chart-6: #93dc57;
+  --chart-7: #cc6eef;
+  --chart-8: #ff9f5e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-violet: var(--nv-violet);
+  --color-teal: var(--nv-teal);
+  --color-coral: var(--nv-coral);
+  --color-sun: var(--nv-sun);
+  --color-sky: var(--nv-sky);
+  --color-lime: var(--nv-lime);
+  --color-ink: var(--nv-ink);
+  --color-mist: var(--nv-mist);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "ss01", "cv11";
   }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fondo "cielo" de marca */
+.nv-sky-bg {
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, color-mix(in oklab, var(--nv-violet) 22%, transparent), transparent 60%),
+    radial-gradient(50rem 28rem at 110% 10%, color-mix(in oklab, var(--nv-teal) 20%, transparent), transparent 60%),
+    radial-gradient(40rem 26rem at 50% 120%, color-mix(in oklab, var(--nv-coral) 14%, transparent), transparent 60%),
+    var(--background);
+}
+.nv-gradient-text {
+  background: linear-gradient(100deg, var(--nv-violet), var(--nv-sky) 50%, var(--nv-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

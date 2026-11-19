@@ -258,6 +258,20 @@ describe("base de datos Nuvemeter", () => {
     ])).rejects.toThrow(/row-level security/);
   });
 
+  it("reiniciar actividad recalcula puntajes y sólo lo hace el anfitrión", async () => {
+    await expect(as(s1, "select reset_slide($1,$2)", [sessionId, slides.quiz])).rejects.toThrow(/forbidden/);
+    const before = await db.query("select score from participants where session_id = $1 and nickname = 'Ana'", [sessionId]);
+    expect(before.rows[0].score).toBeGreaterThan(0);
+    await as(teacher, "select reset_slide($1,$2)", [sessionId, slides.quiz]);
+    const after = await db.query("select score from participants where session_id = $1 and nickname = 'Ana'", [sessionId]);
+    expect(after.rows[0].score).toBe(0);
+    const { rows } = await db.query("select count(*)::int n from responses where slide_id = $1", [slides.quiz]);
+    expect(rows[0].n).toBe(0);
+    // Volver a dar puntos a Ana para la prueba de clasificación
+    await as(teacher, "select go_to_slide($1,$2)", [sessionId, slides.quiz]);
+    await as(s1, "select submit_response($1,$2,$3)", [sessionId, slides.quiz, JSON.stringify({ choice: "a" })]);
+  });
+
   it("clasificación ordenada y bloqueo de sala", async () => {
     const lb = await as<{ nickname: string; rank: string }>(s2, "select * from leaderboard($1, 10)", [sessionId]);
     expect(lb[0].nickname).toBe("Ana");
