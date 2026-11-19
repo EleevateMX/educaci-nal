@@ -26,7 +26,7 @@ export const SLIDE_COLOR: Record<SlideType, string> = {
 export function SlideTypeIcon({ type, className = "size-8" }: { type: SlideType; className?: string }) {
   const Icon = SLIDE_ICON[type];
   return (
-    <span className={`grid shrink-0 place-items-center rounded-lg text-white ${className}`} style={{ background: SLIDE_COLOR[type] }}>
+    <span className={`grid shrink-0 place-items-center rounded-lg text-chart-ink ${className}`} style={{ background: SLIDE_COLOR[type] }}>
       <Icon className="size-[55%]" aria-hidden />
     </span>
   );

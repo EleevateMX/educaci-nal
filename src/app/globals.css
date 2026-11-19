@@ -32,19 +32,22 @@
   --secondary-foreground: #3d2797;
   --accent: #e2f7f4;
   --accent-foreground: #0b6f66;
-  --destructive: #e5354f;
-  --ring: #8b67ff;
-  --success: #149b6a;
+  --destructive: #d42b45;
+  --destructive-foreground: #ffffff;
+  --ring: #6a3df0;
+  --success: #0f7f57;
+  --chart-ink: #ffffff;   /* texto/íconos sobre series de gráfica */
+  --on-bright: #16132d;   /* texto sobre turquesa, coral, cielo, sol, brote */
 
-  /* Serie categórica para gráficas (orden fijo) */
+  /* Serie categórica para gráficas (orden fijo; >=3:1 sobre el fondo claro) */
   --chart-1: #6a3df0;
-  --chart-2: #12b5a5;
-  --chart-3: #ff5a73;
-  --chart-4: #ffb21e;
-  --chart-5: #3e9bff;
-  --chart-6: #7acb3a;
-  --chart-7: #b04bd6;
-  --chart-8: #ff8a3d;
+  --chart-2: #0e8f82;
+  --chart-3: #e8405c;
+  --chart-4: #b07800;
+  --chart-5: #2b7fe0;
+  --chart-6: #4f9a1e;
+  --chart-7: #a23fc9;
+  --chart-8: #d9661a;
 
   --radius: 1rem;
 }
@@ -58,15 +61,18 @@
   --muted-foreground: #aaa4cc;
   --border: #2e2960;
   --input: #3a3473;
-  --primary: #8a66ff;
-  --primary-foreground: #ffffff;
+  --primary: #9b7dff;
+  --primary-foreground: #16132d;
   --secondary: #2a2160;
   --secondary-foreground: #d9ceff;
   --accent: #10403c;
   --accent-foreground: #8ff0e4;
-  --destructive: #ff5a73;
-  --ring: #a58aff;
+  --destructive: #ff6b81;
+  --destructive-foreground: #16132d;
+  --ring: #b9a3ff;
   --success: #3fd39b;
+  --chart-ink: #16132d;
+  --on-bright: #16132d;
 
   --chart-1: #8a66ff;
   --chart-2: #2fd3c2;
@@ -94,6 +100,9 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-chart-ink: var(--chart-ink);
+  --color-on-bright: var(--on-bright);
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-violet: var(--nv-violet);

@@ -12,8 +12,8 @@ export const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:brightness-95 dark:hover:brightness-125",
         outline: "border border-input bg-card hover:bg-muted",
         ghost: "hover:bg-muted",
-        destructive: "bg-destructive text-white hover:brightness-110",
-        teal: "bg-teal text-white shadow-sm shadow-teal/30 hover:brightness-110",
+        destructive: "bg-destructive text-destructive-foreground hover:brightness-110",
+        teal: "bg-teal text-on-bright shadow-sm shadow-teal/30 hover:brightness-110",
         link: "text-primary underline-offset-4 hover:underline rounded-none",
       },
       size: {

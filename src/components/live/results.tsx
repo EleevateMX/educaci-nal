@@ -67,7 +67,7 @@ function OptionBars({
               <div className={cn("mb-1 flex items-baseline justify-between gap-3 font-semibold", big ? "text-2xl" : "text-sm")}>
                 <span className="flex items-center gap-2">
                   {revealCorrect && o.correct && (
-                    <span className="grid size-6 place-items-center rounded-full bg-success text-white" aria-label="Respuesta correcta">
+                    <span className="grid size-6 place-items-center rounded-full bg-success text-background" aria-label="Respuesta correcta">
                       <Check className="size-4" />
                     </span>
                   )}
@@ -187,7 +187,7 @@ function RankingList({ items, big }: { items: Extract<SlideResult, { kind: "rank
         {items.map((it, i) => (
           <motion.li layout key={it.id} transition={spring} className="flex items-center gap-3">
             <span
-              className={cn("grid shrink-0 place-items-center rounded-full font-extrabold text-white", big ? "size-14 text-2xl" : "size-8 text-sm")}
+              className={cn("grid shrink-0 place-items-center rounded-full font-extrabold text-chart-ink", big ? "size-14 text-2xl" : "size-8 text-sm")}
               style={{ background: CHART_COLORS[i % CHART_COLORS.length] }}
             >
               {i + 1}

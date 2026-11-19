@@ -57,7 +57,6 @@ export function JoinForm() {
             id="pin"
             inputMode="numeric"
             autoComplete="one-time-code"
-            pattern="\d{6}"
             placeholder="123 456"
             value={pin.length > 3 ? `${pin.slice(0, 3)} ${pin.slice(3)}` : pin}
             onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 6))}

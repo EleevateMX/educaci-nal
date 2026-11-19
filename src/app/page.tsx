@@ -81,7 +81,7 @@ export default function Home() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TYPES.map(({ icon: Icon, title, text }, i) => (
             <Card key={title} className="p-5">
-              <span className="mb-3 grid size-10 place-items-center rounded-xl text-white" style={{ background: `var(--chart-${(i % 8) + 1})` }}>
+              <span className="mb-3 grid size-10 place-items-center rounded-xl text-chart-ink" style={{ background: `var(--chart-${(i % 8) + 1})` }}>
                 <Icon className="size-5" />
               </span>
               <h3 className="font-bold">{title}</h3>

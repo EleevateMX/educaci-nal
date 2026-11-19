@@ -31,7 +31,7 @@ export function Podium({ entries, big = false }: { entries: LeaderboardEntry[]; 
             <span className={cn("max-w-full truncate font-extrabold", big ? "text-3xl" : "text-lg")}>{e.nickname}</span>
             <span className="tabular text-sm font-semibold text-muted-foreground">{e.score.toLocaleString("es-MX")} pts</span>
             <motion.div
-              className={cn("mt-2 grid w-full place-items-start justify-center rounded-t-2xl pt-3 text-3xl font-black text-white", st.h)}
+              className={cn("mt-2 grid w-full place-items-start justify-center rounded-t-2xl pt-3 text-3xl font-black text-on-bright", st.h)}
               style={{ background: st.bg }}
               initial={{ scaleY: 0 }}
               animate={{ scaleY: 1 }}

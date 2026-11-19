@@ -68,7 +68,7 @@ export default function PresentPage({ params }: { params: Promise<{ sessionId: s
                   key={p.id}
                   initial={{ opacity: 0, scale: 0.5, y: 20 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
-                  className="rounded-full px-5 py-2 text-xl font-bold text-white"
+                  className="rounded-full px-5 py-2 text-xl font-bold text-chart-ink"
                   style={{ background: `var(--chart-${(i % 8) + 1})` }}
                 >
                   {p.nickname}

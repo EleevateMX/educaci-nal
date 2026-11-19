@@ -278,7 +278,7 @@ export function Editor({
                   <li key={s.id}>
                     <Link href={s.status === "ended" ? `/dashboard/s/${s.id}` : `/host/${s.id}`} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1 hover:bg-muted">
                       <span>{fmt.format(new Date(s.created_at))}</span>
-                      {s.status === "ended" ? <BarChart3 className="size-4 text-muted-foreground" /> : <Badge className="bg-teal text-white">en vivo</Badge>}
+                      {s.status === "ended" ? <BarChart3 className="size-4 text-muted-foreground" /> : <Badge className="bg-teal text-on-bright">en vivo</Badge>}
                     </Link>
                   </li>
                 ))}
@@ -395,7 +395,7 @@ function SlideForm({ slide, onChange, onDelete, onDuplicate }: { slide: Slide; o
                   onClick={() => onChange({ correct: [o.id] })}
                   className={cn(
                     "grid size-9 shrink-0 place-items-center rounded-full border-2 transition-colors",
-                    correctIds.includes(o.id) ? "border-success bg-success text-white" : "border-input text-transparent hover:border-success",
+                    correctIds.includes(o.id) ? "border-success bg-success text-background" : "border-input text-transparent hover:border-success",
                   )}
                 >
                   <Check className="size-4" />
@@ -449,7 +449,7 @@ function SlideForm({ slide, onChange, onDelete, onDuplicate }: { slide: Slide; o
                 onClick={() => onChange({ correct: v })}
                 className={cn(
                   "rounded-xl border-2 py-3 font-bold transition-colors",
-                  slide.correct === v ? (v ? "border-teal bg-teal text-white" : "border-coral bg-coral text-white") : "border-input",
+                  slide.correct === v ? (v ? "border-teal bg-teal text-on-bright" : "border-coral bg-coral text-on-bright") : "border-input",
                 )}
               >
                 {v ? "Verdadero" : "Falso"}

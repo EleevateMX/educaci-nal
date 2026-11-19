@@ -11,12 +11,12 @@ type SlideView = NonNullable<ParticipantState["slide"]>;
 
 // Formas + color: la opción se distingue sin depender sólo del color (accesibilidad).
 const TILE = [
-  { bg: "bg-violet", Icon: Triangle },
-  { bg: "bg-teal", Icon: Diamond },
-  { bg: "bg-coral", Icon: Circle },
-  { bg: "bg-sky", Icon: Square },
-  { bg: "bg-sun text-ink", Icon: Triangle },
-  { bg: "bg-lime text-ink", Icon: Diamond },
+  { bg: "bg-violet text-white", Icon: Triangle },
+  { bg: "bg-teal text-on-bright", Icon: Diamond },
+  { bg: "bg-coral text-on-bright", Icon: Circle },
+  { bg: "bg-sky text-on-bright", Icon: Square },
+  { bg: "bg-sun text-on-bright", Icon: Triangle },
+  { bg: "bg-lime text-on-bright", Icon: Diamond },
 ];
 
 export function AnswerInput({ slide, disabled, onSubmit }: { slide: SlideView; disabled: boolean; onSubmit: (v: ResponseValue) => Promise<boolean> }) {
@@ -44,7 +44,7 @@ export function AnswerInput({ slide, disabled, onSubmit }: { slide: SlideView; d
                 key={o.id}
                 disabled={off}
                 onClick={() => send({ choice: o.id })}
-                className={cn("flex min-h-20 items-center gap-3 rounded-2xl p-4 text-left text-lg font-bold text-white shadow-md disabled:opacity-60", bg)}
+                className={cn("flex min-h-20 items-center gap-3 rounded-2xl p-4 text-left text-lg font-bold shadow-md disabled:opacity-60", bg)}
               >
                 <Icon className="size-6 shrink-0 fill-current" aria-hidden />
                 {o.label}
@@ -58,10 +58,10 @@ export function AnswerInput({ slide, disabled, onSubmit }: { slide: SlideView; d
     case "truefalse":
       return (
         <div className="grid grid-cols-2 gap-3">
-          <motion.button whileTap={{ scale: 0.96 }} disabled={off} onClick={() => send({ value: true })} className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl bg-teal text-xl font-bold text-white shadow-md disabled:opacity-60">
+          <motion.button whileTap={{ scale: 0.96 }} disabled={off} onClick={() => send({ value: true })} className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl bg-teal text-xl font-bold text-on-bright shadow-md disabled:opacity-60">
             <Check className="size-10" aria-hidden /> Verdadero
           </motion.button>
-          <motion.button whileTap={{ scale: 0.96 }} disabled={off} onClick={() => send({ value: false })} className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl bg-coral text-xl font-bold text-white shadow-md disabled:opacity-60">
+          <motion.button whileTap={{ scale: 0.96 }} disabled={off} onClick={() => send({ value: false })} className="flex min-h-32 flex-col items-center justify-center gap-2 rounded-2xl bg-coral text-xl font-bold text-on-bright shadow-md disabled:opacity-60">
             <X className="size-10" aria-hidden /> Falso
           </motion.button>
         </div>

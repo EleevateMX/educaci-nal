@@ -146,7 +146,8 @@ create table public.sessions (
   id                uuid primary key default gen_random_uuid(),
   presentation_id   uuid not null references public.presentations (id) on delete cascade,
   host_id           uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  pin               char(6) not null check (pin ~ '^[0-9]{6}$'),
+  -- text (no char(6)): Realtime trunca bpchar al primer carácter en los payloads.
+  pin               text not null check (pin ~ '^[0-9]{6}$'),
   status            public.session_status not null default 'lobby',
   current_slide_id  uuid references public.slides (id) on delete set null,
   slide_open        boolean not null default false,   -- acepta respuestas
@@ -316,11 +317,11 @@ create policy qa_votes_select on public.qa_votes for select
 -- RPC: anfitrión
 -- ----------------------------------------------------------------------------
 create or replace function public.generate_pin()
-returns char(6)
+returns text
 language plpgsql volatile security definer set search_path = public
 as $$
 declare
-  v_pin char(6);
+  v_pin text;
   i int := 0;
 begin
   loop

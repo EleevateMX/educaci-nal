@@ -223,7 +223,7 @@ export default function HostPage({ params }: { params: Promise<{ sessionId: stri
                 {h.participants.map((p) => (
                   <li key={p.id} className="group flex items-center gap-1 rounded-full bg-muted py-1 pl-3 pr-1 text-xs font-semibold">
                     {p.nickname}
-                    <button aria-label={`Expulsar a ${p.nickname}`} className="rounded-full p-0.5 opacity-40 hover:bg-destructive hover:text-white group-hover:opacity-100" onClick={() => confirm(`¿Expulsar a ${p.nickname}?`) && h.actions.kick(p.id)}>
+                    <button aria-label={`Expulsar a ${p.nickname}`} className="rounded-full p-0.5 opacity-40 hover:bg-destructive hover:text-destructive-foreground group-hover:opacity-100" onClick={() => confirm(`¿Expulsar a ${p.nickname}?`) && h.actions.kick(p.id)}>
                       <X className="size-3" />
                     </button>
                   </li>
