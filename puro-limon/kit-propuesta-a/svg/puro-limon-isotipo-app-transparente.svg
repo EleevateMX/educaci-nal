@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Isotipo Puro Limón">
+  <title>Isotipo Puro Limón</title>
+  
+  <!-- fruta: círculo -->
+  <circle cx="92" cy="110" r="56" fill="#C5F52A"/>
+  <!-- corte de gajos: 6 radios geométricos -->
+  <g stroke="#102B20" stroke-width="7" stroke-linecap="round">
+    <line x1="92" y1="110" x2="92" y2="66"/>
+    <line x1="92" y1="110" x2="130" y2="88"/>
+    <line x1="92" y1="110" x2="130" y2="132"/>
+    <line x1="92" y1="110" x2="92" y2="154"/>
+    <line x1="92" y1="110" x2="54" y2="132"/>
+    <line x1="92" y1="110" x2="54" y2="88"/>
+  </g>
+  <circle cx="92" cy="110" r="44" fill="none" stroke="#102B20" stroke-width="7"/>
+  <!-- hoja: lente a 45° que sale del cuadrante superior derecho -->
+  <path d="M132 70 C132 44 152 28 176 28 C176 52 160 70 132 70 Z" fill="#FFF5DF"/>
+</svg>
