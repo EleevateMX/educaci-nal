@@ -149,7 +149,7 @@ def opcion1():
                         "1 L equivale a aprox. __ kg de limón."], rx, 17, 2.0, 2.9, C))
     o.append(text(H8, "IDEAL PARA:", rx, 35.5, 2.1, G, track=0.3))
     o.append(lines(T4, ["Aguas frescas · cocteles · marinados", "ceviches · repostería · aderezos"], rx, 39.3, 1.85, 2.6, C))
-    o.append(place("propuesta-c-sello-invertido.svg", rx+36, 44.5, 22, "o1s"))
+    o.append(place("palma-emblema.svg", rx+39, 41.5, 21, "o1s"))
     o.append(gs1_box(rx, 66, 34, 18, D))
     o.append(lot_box(rx+36, 72.5, C, ("LOTE", "CAD."), off=8, bw=16))
     o.append(text(T4, "purolimon.mx · WhatsApp +52 ___ ___ ____", rx, 89.5, 1.7, C))
@@ -179,7 +179,7 @@ def opcion2():
     o.append(f'<rect x="8" y="126" width="36" height="9" rx="4.5" fill="none" stroke="{G}" stroke-width="0.5"/>')
     o.append(text(H8, "-18 °C", 26, 132.2, 3.6, G, anchor="middle"))
     o.append(text(H8, "CONT. NET. 1 kg", TW-8, 132.2, 3.4, C, anchor="end"))
-    o.append(text(H6, "HECHO EN MÉXICO", TW/2, 143, 2.2, G, anchor="middle", track=0.6))
+    o.append(text(H6, "100% LIMÓN MEXICANO · HECHO EN MÉXICO", TW/2, 143, 2.1, G, anchor="middle", track=0.4))
     # REVERSO (crema) — desplazado 120 mm a la derecha (dos etiquetas en un pliego)
     X = 126; r = [f'<g transform="translate({X} 0)">',
          f'<rect x="-3" y="-3" width="{TW+6}" height="{TH+6}" fill="{C}"/>',
@@ -193,9 +193,9 @@ def opcion2():
     r.append(lines(T4, ["Descongele en", "refrigeración. Agite.", "Úselo como limón", "recién exprimido.", "1 kg ≈ __ kg de fruta."], 64, 47.5, 2.05, 2.9, D))
     r.append(lines(T6, KEEP[:1], 8, 39+h+5, 2.1, 2.9, D))
     r.append(lines(T4, KEEP[1:] + [""] + MAKER, 8, 39+h+8, 1.85, 2.55, D))
-    r.append(gs1_box(66, 108, 36, 20, D))
+    r.append(gs1_box(66, 99, 36, 19, D))
     r.append(lot_box(8, 132, D))
-    r.append(place("propuesta-c-sello.svg", 78, 129, 18, "o2c"))
+    r.append(place("palma-emblema.svg", 82, 122, 17, "o2c"))
     r.append(text(T4, "purolimon.mx · WhatsApp +52 ___ ___ ____", 8, 144, 1.9, D))
     r.append("</g>")
     o += r
@@ -220,9 +220,11 @@ def opcion3():
     ring = "JUGO DE LIMÓN CONGELADO · PURO LIMÓN · MÉXICO · "
     size = 3.3; circ = 2*math.pi*(R-7.6); w0 = H8.width(ring, size)
     o.append(arc(H8, ring, cx, cy, R-7.6, -180, size, D, track=(circ - w0)/len(ring)))
-    o.append(frozen_slice(cx, cy, 15, G, D, sw=1.6))
-    o.append(text(H8, "LA FRESCURA TIENE", cx, 98, 3.2, C, anchor="middle", track=0.4))
-    o.append(text(H8, "CARÁCTER", cx, 103.5, 3.2, G, anchor="middle", track=0.4))
+    o.append(place("palma-emblema.svg", cx-13.5, cy-17, 27, "o3e"))
+    o.append(text(H8, "LA FRESCURA TIENE", cx, 95, 3.2, C, anchor="middle", track=0.4))
+    o.append(text(H8, "CARÁCTER", cx, 100.5, 3.2, G, anchor="middle", track=0.4))
+    o.append(f'<rect x="{cx-22}" y="104" width="44" height="0.4" fill="{G}"/>')
+    o.append(text(H6, "100% LIMÓN MEXICANO", cx, 110, 2.4, C, anchor="middle", track=0.45))
     # área de información
     x = 94
     o.append(place("propuesta-a-corte-positivo.svg", x-2, 7, 70, "o3"))
