@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puro Limón — Limón mexicano de exportación | La frescura tiene carácter</title>
-<meta name="description" content="Comercializadora mexicana de limón persa y limón mexicano. Venta mayoreo, exportación y abasto HORECA. Cotiza por WhatsApp.">
+<title>Puro Limón — Jugo de limón 100% exprimido y congelado | La frescura tiene carácter</title>
+<meta name="description" content="Jugo de limón 100% exprimido y congelado, sin conservadores. Venta mayoreo para restaurantes, bares, hoteles y distribuidores. Cotiza por WhatsApp.">
 <link rel="icon" href="../logos/isotipo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,11 +37,12 @@ nav a:hover{opacity:1;color:var(--g)}
 .hero p{font-size:19px;max-width:520px;margin:24px 0 36px;opacity:.85}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px}
 .hero .art{position:relative;aspect-ratio:1}
-.slice{position:absolute;inset:0;margin:auto;width:88%;aspect-ratio:1;border-radius:50%;background:var(--g);animation:spin 60s linear infinite}
+.hero .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:28px 160px 28px 28px;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.slice{position:absolute;left:-7%;bottom:-6%;width:30%;aspect-ratio:1;border-radius:50%;background:var(--g);animation:spin 40s linear infinite;box-shadow:0 0 0 10px var(--d)}
 .slice svg{width:100%;height:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.slice{animation:none}}
-.leaf{position:absolute;right:2%;top:0;width:30%}
+.leaf{position:absolute;left:17%;bottom:20%;width:9%}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,245,223,.15)}
 .stats div{padding:28px 0}
 .stats b{display:block;white-space:nowrap;font:900 clamp(28px,6vw,40px)/1 Archivo,sans-serif;font-stretch:115%;color:var(--g)}
@@ -56,7 +57,8 @@ section{padding:96px 0}
 /* catálogo */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid rgba(16,43,32,.1)}
-.card .ph{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;background:var(--d)}
+.card .ph{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;background:var(--d);overflow:hidden;position:relative}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .ph img{transform:scale(1.05)}
 .card .ph svg{width:46%}
 .card h3{font-size:28px;font-weight:800;text-transform:uppercase}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
@@ -95,6 +97,15 @@ footer img{height:40px}
 footer h4{font:700 13px Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:14px}
 footer ul{list-style:none;display:grid;gap:8px;font-size:14px;opacity:.85}
 .legal{grid-column:1/-1;border-top:1px solid rgba(255,245,223,.15);padding-top:24px;font-size:12px;opacity:.6}
+.split{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--c)}
+.split img{width:100%;height:100%;min-height:520px;object-fit:cover;display:block}
+.split-txt{padding:80px 64px;align-self:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.chips span{border:1px solid var(--g);color:var(--g);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink)}
+.uses figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden}
+.uses img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.uses figure:hover img{transform:scale(1.05)}
+.uses figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px;color:var(--c);background:linear-gradient(transparent,rgba(11,31,23,.92));font-size:15px}
+.uses figcaption b{display:block;font:900 30px/1 Archivo,sans-serif;font-stretch:115%;text-transform:uppercase;color:var(--g);margin-bottom:8px}
 /* whatsapp flotante */
 .wa{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .wa svg{width:32px;fill:#fff}
@@ -105,6 +116,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:14px;opacity:.85}
   .hero .art{max-width:360px;width:100%;margin:0 auto}
   .grid,.tiers{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}
   footer .wrap{grid-template-columns:1fr}
+  .split,.uses{grid-template-columns:1fr}.split img{min-height:300px}.split-txt{padding:48px 24px}.uses figure{aspect-ratio:4/3}
 }
 @media (max-width:600px){.grid,.tiers{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:22px}section{padding:64px 0}}
 </style>
@@ -113,49 +125,65 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:14px;opacity:.85}
 <header><div class="wrap">
   <a href="#" aria-label="Puro Limón, inicio"><img src="../logos/propuesta-a-corte.svg" alt="Puro Limón" style="height:44px;margin-left:-14px"></a>
   <nav><button class="menu" aria-label="Abrir menú" aria-expanded="false" onclick="const u=this.nextElementSibling;u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">☰</button>
-    <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#mayoreo">Mayoreo</a></li><li><a href="#exportacion">Exportación</a></li><li><a href="#cotizar">Cotizar</a></li></ul></nav>
+    <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#mayoreo">Mayoreo</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#cotizar">Cotizar</a></li></ul></nav>
   <a class="btn g" href="#cotizar" style="padding:12px 18px">Cotizar</a>
 </div></header>
 
 <main>
 <section class="hero" style="padding:0"><div class="wrap">
   <div>
-    <p class="eyebrow" style="color:var(--g)">Limón mexicano · Grado exportación</p>
+    <p class="eyebrow" style="color:var(--g)">Jugo de limón 100% · Congelado</p>
     <h1 style="margin-top:20px">La frescura tiene <em>carácter.</em></h1>
-    <p>Limón persa y limón mexicano seleccionados en origen, empacados con trazabilidad y enviados en cadena de frío a mayoristas, cadenas, restaurantes e importadores.</p>
-    <div class="cta"><a class="btn g" href="#cotizar">Pedir cotización</a><a class="btn o" data-wa="Hola Puro Limón, quiero información de precios por volumen." href="#">WhatsApp ventas</a></div>
+    <p>Exprimimos limón mexicano y lo congelamos el mismo día. Sin conservadores, sin agua, sin azúcar: sólo limón. Listo para tu barra, tu cocina o tu línea de producción.</p>
+    <div class="cta"><a class="btn g" href="#cotizar">Pedir cotización</a><a class="btn o" data-wa="Hola Puro Limón, quiero precios de jugo de limón congelado por volumen." href="#">WhatsApp ventas</a></div>
   </div>
   <div class="art" aria-hidden="true">
+    <img class="photo" src="img/hero.jpg" alt="">
     <div class="slice"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" stroke="#102B20" stroke-width="5"/><g stroke="#102B20" stroke-width="5" stroke-linecap="round"><path d="M50 50V11M50 50l33.8 19.5M50 50l33.8-19.5M50 50v39M50 50L16.2 69.5M50 50L16.2 30.5"/></g></svg></div>
     <svg class="leaf" viewBox="0 0 100 100"><path d="M0 100C0 45 45 0 100 0C100 55 55 100 0 100Z" fill="#FFF5DF"/></svg>
   </div>
 </div>
 <div class="wrap stats">
-  <div><b>48 h</b><span>de corte a embarque</span></div>
-  <div><b>9–10 °C</b><span>cadena de frío controlada</span></div>
-  <div><b>100%</b><span>lotes con trazabilidad</span></div>
-  <div><b>52</b><span>semanas de abasto al año</span></div>
+  <div><b>100%</b><span>jugo de limón exprimido</span></div>
+  <div><b>-18 °C</b><span>congelado el mismo día</span></div>
+  <div><b>0</b><span>conservadores o aditivos</span></div>
+  <div><b>52</b><span>semanas de abasto, precio estable</span></div>
 </div></section>
 
-<div class="band" aria-hidden="true"><div>Limón persa ✦ Limón mexicano ✦ Mayoreo ✦ Exportación ✦ HORECA ✦ Cadena de frío ✦ Limón persa ✦ Limón mexicano ✦ Mayoreo ✦ Exportación ✦ HORECA ✦ Cadena de frío ✦&nbsp;</div></div>
+<div class="band" aria-hidden="true"><div>Sólo limón ✦ Nada más ✦ Bares ✦ Restaurantes ✦ Hoteles ✦ Industria ✦ Sólo limón ✦ Nada más ✦ Bares ✦ Restaurantes ✦ Hoteles ✦ Industria ✦&nbsp;</div></div>
 
 <section id="catalogo"><div class="wrap">
-  <div class="head"><h2>Catálogo de temporada</h2><p style="max-width:380px">Calibres y presentaciones estándar. Armamos mezclas y etiquetado privado bajo pedido.</p></div>
+  <div class="head"><h2>Presentaciones</h2><p style="max-width:380px">El mismo jugo en el envase que tu operación necesita. Marca privada bajo pedido.</p></div>
   <div class="grid" id="cards"></div>
 </div></section>
 
+<section id="proceso" style="padding:0"><div class="split">
+  <img src="img/proceso.jpg" alt="Máquina exprimiendo limones frescos">
+  <div class="split-txt">
+    <p class="eyebrow" style="color:var(--g)">Proceso</p>
+    <h2 style="font-size:clamp(40px,5vw,68px);font-weight:900;text-transform:uppercase;margin:16px 0 22px">Exprimir.<br>Congelar.<br><span style="color:var(--g)">Nada más.</span></h2>
+    <p style="opacity:.85;max-width:460px">Lavamos limón mexicano seleccionado, lo exprimimos a máquina y lo congelamos el mismo día a -18 °C. Sin agua, sin azúcar, sin conservadores. Así conserva el sabor del limón recién cortado durante meses.</p>
+    <div class="chips"><span>Sin conservadores</span><span>Sin agua</span><span>Sin azúcar</span><span>Lote y caducidad en cada envase</span></div>
+  </div>
+</div>
+<div class="uses">
+  <figure><img src="img/barra.jpg" alt="Bartender usando jugo de limón" loading="lazy"><figcaption><b>Barra</b>Margaritas, micheladas y mixología sin exprimir en el servicio.</figcaption></figure>
+  <figure><img src="img/cocina.jpg" alt="Ceviche con jugo de limón" loading="lazy"><figcaption><b>Cocina</b>Ceviches, aguachiles, marinados y aderezos con acidez constante.</figcaption></figure>
+  <figure><img src="img/familia.jpg" alt="Jugo de limón congelado en distintas presentaciones" loading="lazy"><figcaption><b>Industria</b>Bebidas, salsas y repostería con ficha técnica por lote.</figcaption></figure>
+</div></section>
+
 <section id="mayoreo" class="dark"><div class="wrap">
-  <div class="head"><h2>Venta mayorista sin fricción</h2><p style="max-width:380px;opacity:.8">Precio por volumen, contrato de abasto y entregas programadas. Un solo ejecutivo de cuenta.</p></div>
+  <div class="head"><h2>Venta mayorista sin fricción</h2><p style="max-width:380px;opacity:.8">Precio por volumen, contrato de abasto y entregas programadas en congelado. Un solo ejecutivo de cuenta.</p></div>
   <div class="tiers">
-    <div class="tier"><p class="eyebrow">Recolección</p><h3>Centrales de abasto</h3><p>Desde 1 tonelada. Precio diario por calibre.</p><ul><li>Caja de 20 kg o arpilla</li><li>Recoges en bodega o te enviamos</li><li>Pago contra entrega o transferencia</li></ul></div>
-    <div class="tier hot"><p class="eyebrow">Recurrente</p><h3>Cadenas y HORECA</h3><p>Contrato semanal con precio estable.</p><ul><li>Malla de 1 kg / caja 10 kg / granel</li><li>Entrega programada en CDMX, GDL, MTY</li><li>Crédito 15–30 días tras alta</li></ul></div>
-    <div class="tier" id="exportacion"><p class="eyebrow">Internacional</p><h3>Exportación</h3><p>FOB McAllen, Laredo o puerto. Tráiler completo.</p><ul><li>Caja 40 lb, 1,100–1,400 cajas por tráiler</li><li>Certificado fitosanitario SENASICA (ePhyto)</li><li>Inocuidad GFSI y etiquetado PTI</li></ul></div>
+    <div class="tier"><p class="eyebrow">Distribución</p><h3>Distribuidores</h3><p>Precio escalonado por tarima.</p><ul><li>Cubeta 4 L y garrafa 19 L</li><li>Recoges en planta o te enviamos</li><li>Territorio y lista de precios fija</li></ul></div>
+    <div class="tier hot"><p class="eyebrow">Recurrente</p><h3>Bares, restaurantes y hoteles</h3><p>Precio estable aunque el limón suba.</p><ul><li>Botella 1 L, pouch 1 kg, cubeta 4 L</li><li>Entrega semanal en unidad congelada</li><li>Crédito 15–30 días tras alta</li></ul></div>
+    <div class="tier" id="exportacion"><p class="eyebrow">Industria</p><h3>Procesadores</h3><p>Bebidas, salsas, botanas, repostería.</p><ul><li>Garrafa 19 L o tambo bajo pedido</li><li>Ficha técnica: °Brix, acidez y pH por lote</li><li>Certificado de análisis por embarque</li></ul></div>
   </div>
   <div class="steps">
-    <div><h3 style="font-size:20px">Cotiza</h3><p style="opacity:.8">Volumen, calibre, destino. Respuesta el mismo día.</p></div>
-    <div><h3 style="font-size:20px">Confirma</h3><p style="opacity:.8">Orden de compra y fotos de lote antes de cargar.</p></div>
-    <div><h3 style="font-size:20px">Empacamos</h3><p style="opacity:.8">Selección, lavado, encerado y calibrado.</p></div>
-    <div><h3 style="font-size:20px">Entregamos</h3><p style="opacity:.8">Rastreo de unidad y registro de temperatura.</p></div>
+    <div><h3 style="font-size:20px">Cotiza</h3><p style="opacity:.8">Presentación, volumen y frecuencia. Respuesta el mismo día.</p></div>
+    <div><h3 style="font-size:20px">Confirma</h3><p style="opacity:.8">Orden de compra y fecha de entrega.</p></div>
+    <div><h3 style="font-size:20px">Exprimimos</h3><p style="opacity:.8">Lavado, exprimido, envasado y congelado el mismo día.</p></div>
+    <div><h3 style="font-size:20px">Entregamos</h3><p style="opacity:.8">En unidad congelada, con lote y caducidad en cada envase.</p></div>
   </div>
 </div></section>
 
@@ -165,66 +193,65 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:14px;opacity:.85}
     <h2 style="font-size:clamp(36px,5vw,60px);font-weight:900;text-transform:uppercase;margin:14px 0 18px">Tu precio en minutos</h2>
     <p>Llena el formulario y se abre WhatsApp con tu solicitud lista para enviar. Un ejecutivo confirma precio, disponibilidad y logística.</p>
     <div class="why">
-      <div><i>✓</i><p><b>Precio del día.</b> El limón cambia de precio cada semana; cotizamos con mercado real.</p></div>
-      <div><i>✓</i><p><b>Fotos del lote.</b> Antes de cargar recibes evidencia de calibre y color.</p></div>
-      <div><i>✓</i><p><b>Factura CFDI 4.0</b> y documentación de exportación.</p></div>
+      <div><i>✓</i><p><b>Precio estable.</b> El limón fresco sube y baja cada semana; con contrato tu costo por litro no cambia.</p></div>
+      <div><i>✓</i><p><b>Cero merma.</b> Sin limones secos ni exprimir en barra: descongelas lo que usas.</p></div>
+      <div><i>✓</i><p><b>Factura CFDI 4.0</b> y ficha técnica de cada lote.</p></div>
     </div>
   </div>
   <form id="qf" novalidate>
     <label>Nombre<input name="nombre" required autocomplete="name"></label>
     <label>Empresa<input name="empresa" autocomplete="organization"></label>
     <label>Producto<select name="producto" id="prod"></select></label>
-    <label>Presentación<select name="pres"><option>Caja 40 lb (18.1 kg) exportación</option><option>Caja 20 kg nacional</option><option>Caja 10 kg</option><option>Malla 1 kg (retail)</option><option>Granel / arpilla</option></select></label>
-    <label>Cantidad<input name="cant" type="number" min="1" value="100" inputmode="numeric"></label>
-    <label>Unidad<select name="unidad"><option>cajas</option><option>toneladas</option><option>tráileres</option></select></label>
+    <label>Presentación<select name="pres"><option>Botella 1 L</option><option>Pouch 1 kg</option><option>Cubeta 4 L</option><option>Garrafa 19 L</option></select></label>
+    <label>Cantidad<input name="cant" type="number" min="1" value="20" inputmode="numeric"></label>
+    <label>Unidad<select name="unidad"><option>piezas</option><option>litros</option></select></label>
     <label>Destino<input name="destino" placeholder="Ciudad, país"></label>
     <label>Frecuencia<select name="freq"><option>Compra única</option><option>Semanal</option><option>Quincenal</option><option>Mensual</option></select></label>
-    <label class="full">Comentarios<textarea name="msg" rows="3" placeholder="Calibre preferido, incoterm, etiqueta privada…"></textarea></label>
-    <div class="est"><div><span class="note">Estimado orientativo*</span><br><b id="est">—</b></div><button class="btn g" type="submit">Enviar por WhatsApp</button></div>
-    <p class="note full">*Rango de referencia; el precio final depende del mercado semanal, calibre y flete. No es una oferta vinculante.</p>
+    <label class="full">Comentarios<textarea name="msg" rows="3" placeholder="Ciudad de entrega, ¿tienes congelador?, marca privada…"></textarea></label>
+    <div class="est"><div><span class="note">Volumen de tu pedido</span><br><b id="est">—</b></div><button class="btn g" type="submit">Enviar por WhatsApp</button></div>
+    <p class="note full">Te respondemos con precio por litro, disponibilidad y fecha de entrega.</p>
   </form>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <div><img src="../logos/propuesta-a-corte.svg" alt="Puro Limón" style="height:64px;margin-left:-20px"><p style="margin-top:14px;opacity:.75;max-width:360px">Comercializadora mexicana de limón fresco para mayoreo, cadenas, HORECA y exportación.</p></div>
+  <div><img src="../logos/propuesta-a-corte.svg" alt="Puro Limón" style="height:64px;margin-left:-20px"><p style="margin-top:14px;opacity:.75;max-width:360px">Jugo de limón 100% exprimido y congelado. Sin conservadores. Para bares, restaurantes, hoteles, distribuidores e industria.</p></div>
   <div><h4>Contacto</h4><ul><li><a data-wa="Hola Puro Limón" href="#">WhatsApp ventas</a></li><li><a href="mailto:ventas@purolimon.mx">ventas@purolimon.mx</a></li><li>Martínez de la Torre, Veracruz</li></ul></div>
-  <div><h4>Explora</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#mayoreo">Mayoreo</a></li><li><a href="#exportacion">Exportación</a></li><li><a href="../index.html">Manual de marca</a></li></ul></div>
+  <div><h4>Explora</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#mayoreo">Mayoreo</a></li><li><a href="#proceso">Proceso</a></li><li><a href="../index.html">Manual de marca</a></li></ul></div>
   <p class="legal">© 2026 Puro Limón. Todos los derechos reservados. Aviso de privacidad.</p>
 </div></footer>
 
-<a class="wa" data-wa="Hola Puro Limón, me interesa comprar limón." href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg></a>
+<a class="wa" data-wa="Hola Puro Limón, me interesa su jugo de limón congelado." href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg></a>
 
 <script>
 /* === CONFIGURACIÓN: cambia por el número real (formato internacional sin +) === */
 const WHATSAPP = "520000000000";
 const PRODUCTS = [
-  {id:"persa", name:"Limón persa", tag:"Más vendido", sci:"Citrus latifolia", cal:"110 · 150 · 175 · 200 · 230 · 250", pres:"Caja 40 lb, 20 kg, 10 kg, malla 1 kg", season:"Todo el año · pico jun–sep", ref:[14,26]},
-  {id:"mexicano", name:"Limón mexicano", tag:"Con semilla", sci:"Citrus aurantifolia", cal:"Chico · mediano · grande", pres:"Caja 20 kg, arpilla, granel", season:"Todo el año · Colima y Michoacán", ref:[16,32]},
-  {id:"organico", name:"Persa orgánico", tag:"Certificado", sci:"Citrus latifolia", cal:"150 · 175 · 200", pres:"Caja 40 lb, malla 1 kg", season:"Por programa", ref:[22,38]},
-  {id:"premium", name:"Premium Select", tag:"Retail", sci:"Selección color/jugo", cal:"175 · 200", pres:"Bolsa stand-up 12 pz", season:"Bajo contrato", ref:[24,40]},
-  {id:"industrial", name:"Industrial / jugo", tag:"Procesadores", sci:"Fruta fuera de calibre", cal:"Mixto", pres:"Granel, toneladas", season:"Todo el año", ref:[6,12]},
-  {id:"maquila", name:"Marca privada", tag:"Private label", sci:"Tu marca, nuestro empaque", cal:"A elegir", pres:"Caja y malla personalizadas", season:"Programa anual", ref:null}
+  {id:"botella", img:"barra.jpg", name:"Botella 1 L", tag:"Barra", use:"Bares y cafeterías", pack:"PET 1 L, caja de 12", keep:"-18 °C · descongelado 1–4 °C", liters:1},
+  {id:"pouch", img:"cocina.jpg", name:"Pouch 1 kg", tag:"Cocina", use:"Restaurantes y cocinas", pack:"Bolsa 1 kg, caja de 10", keep:"-18 °C · se descongela rápido", liters:1},
+  {id:"cubeta", img:"familia.jpg", name:"Cubeta 4 L", tag:"Más vendido", use:"Hoteles, banquetes, cadenas", pack:"Cubeta 4 L con tapa", keep:"-18 °C", liters:4},
+  {id:"garrafa", img:"proceso.jpg", name:"Garrafa 19 L", tag:"Industria", use:"Bebidas, salsas, repostería", pack:"Garrafa 19 L", keep:"-18 °C · ficha técnica por lote", liters:19},
+  {id:"granel", img:"proceso.jpg", name:"Volumen industrial", tag:"Bajo pedido", use:"Procesadores", pack:"Tambo o bolsa aséptica", keep:"Según contrato", liters:null},
+  {id:"maquila", img:"hero.jpg", name:"Marca privada", tag:"Private label", use:"Tu marca, nuestro jugo", pack:"Etiqueta personalizada", keep:"Programa anual", liters:null}
 ];
 const slice = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#C5F52A"/><circle cx="50" cy="50" r="35" fill="none" stroke="#102B20" stroke-width="6"/><path d="M50 50V15M50 50l30 17.5M50 50l30-17.5M50 50v35M50 50L20 67.5M50 50L20 32.5" stroke="#102B20" stroke-width="6" stroke-linecap="round"/></svg>`;
 const waLink = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 document.getElementById("cards").innerHTML = PRODUCTS.map(p => `
-  <article class="card"><div class="ph">${slice}</div><span class="tag">${p.tag}</span><h3>${p.name}</h3>
-  <dl><dt>Tipo</dt><dd>${p.sci}</dd><dt>Calibres</dt><dd>${p.cal}</dd><dt>Empaque</dt><dd>${p.pres}</dd><dt>Temporada</dt><dd>${p.season}</dd></dl>
+  <article class="card"><div class="ph"><img src="img/${p.img}" alt="" loading="lazy"></div><span class="tag">${p.tag}</span><h3>${p.name}</h3>
+  <dl><dt>Producto</dt><dd>100% jugo de limón</dd><dt>Ideal para</dt><dd>${p.use}</dd><dt>Empaque</dt><dd>${p.pack}</dd><dt>Conservación</dt><dd>${p.keep}</dd></dl>
   <a class="btn" href="#cotizar" data-prod="${p.id}">Cotizar ${p.name.toLowerCase()}</a></article>`).join("");
 const sel = document.getElementById("prod");
 sel.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
 document.querySelectorAll("[data-prod]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.prod; est(); }));
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
 const f = document.getElementById("qf");
-/* Estimado: rangos MXN/kg de referencia — EDITAR cada semana con precio real */
+/* Volumen estimado de la solicitud (sin precio: el precio lo confirma ventas) */
 function est(){
-  const d = Object.fromEntries(new FormData(f)); const p = PRODUCTS.find(x => x.id === d.producto);
-  const kgPer = {"cajas": d.pres.includes("40 lb") ? 18.14 : d.pres.includes("20 kg") ? 20 : d.pres.includes("10 kg") ? 10 : 1, "toneladas":1000, "tráileres":20000}[d.unidad] || 1;
-  const kg = (+d.cant || 0) * kgPer; const out = document.getElementById("est");
-  if (!p.ref || !kg) { out.textContent = "A cotizar"; return; }
-  const fmt = n => n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
-  out.textContent = `${fmt(kg*p.ref[0])} – ${fmt(kg*p.ref[1])}`;
+  const d = Object.fromEntries(new FormData(f)); const p = PRODUCTS.find(x => x.id === d.producto); const out = document.getElementById("est");
+  const n = +d.cant || 0;
+  if (!p.liters || !n) { out.textContent = "A cotizar"; return; }
+  const L = d.unidad === "litros" ? n : n * p.liters;
+  out.textContent = `${L.toLocaleString("es-MX")} L de jugo`;
 }
 f.addEventListener("input", est); est();
 f.addEventListener("submit", e => {
