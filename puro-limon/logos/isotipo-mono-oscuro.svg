@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Isotipo Puro Limón monocromo verde oscuro">
+  <title>Isotipo monocromo — verde oscuro</title>
+  <defs><mask id="m"><rect width="200" height="200" fill="#fff"/>
+    <g stroke="#000" stroke-width="7" stroke-linecap="round"><line x1="92" y1="110" x2="92" y2="66"/><line x1="92" y1="110" x2="130" y2="88"/><line x1="92" y1="110" x2="130" y2="132"/><line x1="92" y1="110" x2="92" y2="154"/><line x1="92" y1="110" x2="54" y2="132"/><line x1="92" y1="110" x2="54" y2="88"/></g>
+    <circle cx="92" cy="110" r="44" fill="none" stroke="#000" stroke-width="7"/></mask></defs>
+  <circle cx="92" cy="110" r="56" fill="#102B20" mask="url(#m)"/>
+  <path d="M132 70 C132 44 152 28 176 28 C176 52 160 70 132 70 Z" fill="#102B20"/>
+</svg>

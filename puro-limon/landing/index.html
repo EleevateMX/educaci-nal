@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puro Limón — Limón mexicano de exportación | La frescura tiene carácter</title>
+<meta name="description" content="Comercializadora mexicana de limón persa y limón mexicano. Venta mayoreo, exportación y abasto HORECA. Cotiza por WhatsApp.">
+<link rel="icon" href="../logos/isotipo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#C5F52A;--d:#102B20;--c:#FFF5DF;--d2:#1b3f30;--ink:#0b1f17;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--c);color:var(--d);line-height:1.55}
+h1,h2,h3,.disp{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 Archivo,sans-serif;font-stretch:110%;letter-spacing:.04em;text-transform:uppercase;padding:16px 24px;border-radius:999px;border:2px solid var(--d);background:var(--d);color:var(--c);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.g{background:var(--g);border-color:var(--g);color:var(--d)}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+.eyebrow{font:700 13px/1 Archivo,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--d);color:var(--c)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+header img{height:34px;display:block}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{text-decoration:none;font-weight:500;font-size:15px;opacity:.85}
+nav a:hover{opacity:1;color:var(--g)}
+.menu{display:none;background:none;border:0;color:var(--c);font-size:28px;cursor:pointer}
+/* hero */
+.hero{background:var(--d);color:var(--c);overflow:hidden;position:relative}
+.hero .wrap:not(.stats){display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:96px}
+.hero h1{font-size:clamp(48px,8vw,112px);font-weight:900;text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero p{font-size:19px;max-width:520px;margin:24px 0 36px;opacity:.85}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero .art{position:relative;aspect-ratio:1}
+.slice{position:absolute;inset:0;margin:auto;width:88%;aspect-ratio:1;border-radius:50%;background:var(--g);animation:spin 60s linear infinite}
+.slice svg{width:100%;height:100%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.slice{animation:none}}
+.leaf{position:absolute;right:2%;top:0;width:30%}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,245,223,.15)}
+.stats div{padding:28px 0}
+.stats b{display:block;white-space:nowrap;font:900 clamp(28px,6vw,40px)/1 Archivo,sans-serif;font-stretch:115%;color:var(--g)}
+.stats span{font-size:14px;opacity:.75}
+/* marquee */
+.band{background:var(--g);overflow:hidden;white-space:nowrap;padding:18px 0}
+.band div{display:inline-block;font:900 28px/1 Archivo,sans-serif;font-stretch:120%;text-transform:uppercase;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head h2{font-size:clamp(36px,5vw,64px);font-weight:900;text-transform:uppercase;max-width:720px}
+/* catálogo */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:14px;border:1px solid rgba(16,43,32,.1)}
+.card .ph{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;background:var(--d)}
+.card .ph svg{width:46%}
+.card h3{font-size:28px;font-weight:800;text-transform:uppercase}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.card dt{font-weight:600}
+.card dd{opacity:.8}
+.tag{align-self:flex-start;background:var(--g);font:700 12px/1 Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:99px}
+.card .btn{margin-top:auto;justify-content:center}
+/* mayoreo */
+.dark{background:var(--d);color:var(--c)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{border:1px solid rgba(255,245,223,.2);border-radius:var(--r);padding:32px}
+.tier.hot{background:var(--g);color:var(--d);border-color:var(--g)}
+.tier h3{font-size:30px;font-weight:900;text-transform:uppercase;margin:12px 0}
+.tier ul{list-style:none;display:grid;gap:10px;margin-top:18px;font-size:15px}
+.tier li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:10px;opacity:.7}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:64px;counter-reset:s}
+.steps div{counter-increment:s;border-top:2px solid var(--g);padding-top:18px}
+.steps div::before{content:"0" counter(s);font:900 36px/1 Archivo,sans-serif;color:var(--g);display:block;margin-bottom:10px}
+/* cotizador */
+.quote{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+form{background:#fff;border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px;border:1px solid rgba(16,43,32,.1)}
+label{display:grid;gap:6px;font-size:13px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid rgba(16,43,32,.25);border-radius:10px;background:var(--c);color:var(--d)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--g);border-color:var(--d)}
+.full{grid-column:1/-1}
+.est{grid-column:1/-1;background:var(--d);color:var(--c);border-radius:12px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.est b{font:900 28px/1 Archivo,sans-serif;color:var(--g)}
+.note{font-size:12px;opacity:.7}
+.why{display:grid;gap:18px;margin-top:28px}
+.why div{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start}
+.why i{width:48px;height:48px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-style:normal;font-weight:900}
+/* footer */
+footer{background:var(--ink);color:var(--c);padding:64px 0 40px}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}
+footer img{height:40px}
+footer h4{font:700 13px Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px;font-size:14px;opacity:.85}
+.legal{grid-column:1/-1;border-top:1px solid rgba(255,245,223,.15);padding-top:24px;font-size:12px;opacity:.6}
+/* whatsapp flotante */
+.wa{position:fixed;right:20px;bottom:20px;z-index:30;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.wa svg{width:32px;fill:#fff}
+@media (max-width:900px){
+  nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--d);flex-direction:column;padding:24px;gap:18px}
+  nav ul.open{display:flex}.menu{display:block}
+  .hero .wrap:not(.stats),.quote{grid-template-columns:1fr}
+  .hero .art{max-width:360px;width:100%;margin:0 auto}
+  .grid,.tiers{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:600px){.grid,.tiers{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:22px}section{padding:64px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#" aria-label="Puro Limón, inicio"><img src="../logos/propuesta-a-corte.svg" alt="Puro Limón" style="height:44px;margin-left:-14px"></a>
+  <nav><button class="menu" aria-label="Abrir menú" aria-expanded="false" onclick="const u=this.nextElementSibling;u.classList.toggle('open');this.setAttribute('aria-expanded',u.classList.contains('open'))">☰</button>
+    <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#mayoreo">Mayoreo</a></li><li><a href="#exportacion">Exportación</a></li><li><a href="#cotizar">Cotizar</a></li></ul></nav>
+  <a class="btn g" href="#cotizar" style="padding:12px 18px">Cotizar</a>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <p class="eyebrow" style="color:var(--g)">Limón mexicano · Grado exportación</p>
+    <h1 style="margin-top:20px">La frescura tiene <em>carácter.</em></h1>
+    <p>Limón persa y limón mexicano seleccionados en origen, empacados con trazabilidad y enviados en cadena de frío a mayoristas, cadenas, restaurantes e importadores.</p>
+    <div class="cta"><a class="btn g" href="#cotizar">Pedir cotización</a><a class="btn o" data-wa="Hola Puro Limón, quiero información de precios por volumen." href="#">WhatsApp ventas</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="slice"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="39" fill="none" stroke="#102B20" stroke-width="5"/><g stroke="#102B20" stroke-width="5" stroke-linecap="round"><path d="M50 50V11M50 50l33.8 19.5M50 50l33.8-19.5M50 50v39M50 50L16.2 69.5M50 50L16.2 30.5"/></g></svg></div>
+    <svg class="leaf" viewBox="0 0 100 100"><path d="M0 100C0 45 45 0 100 0C100 55 55 100 0 100Z" fill="#FFF5DF"/></svg>
+  </div>
+</div>
+<div class="wrap stats">
+  <div><b>48 h</b><span>de corte a embarque</span></div>
+  <div><b>9–10 °C</b><span>cadena de frío controlada</span></div>
+  <div><b>100%</b><span>lotes con trazabilidad</span></div>
+  <div><b>52</b><span>semanas de abasto al año</span></div>
+</div></section>
+
+<div class="band" aria-hidden="true"><div>Limón persa ✦ Limón mexicano ✦ Mayoreo ✦ Exportación ✦ HORECA ✦ Cadena de frío ✦ Limón persa ✦ Limón mexicano ✦ Mayoreo ✦ Exportación ✦ HORECA ✦ Cadena de frío ✦&nbsp;</div></div>
+
+<section id="catalogo"><div class="wrap">
+  <div class="head"><h2>Catálogo de temporada</h2><p style="max-width:380px">Calibres y presentaciones estándar. Armamos mezclas y etiquetado privado bajo pedido.</p></div>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section id="mayoreo" class="dark"><div class="wrap">
+  <div class="head"><h2>Venta mayorista sin fricción</h2><p style="max-width:380px;opacity:.8">Precio por volumen, contrato de abasto y entregas programadas. Un solo ejecutivo de cuenta.</p></div>
+  <div class="tiers">
+    <div class="tier"><p class="eyebrow">Recolección</p><h3>Centrales de abasto</h3><p>Desde 1 tonelada. Precio diario por calibre.</p><ul><li>Caja de 20 kg o arpilla</li><li>Recoges en bodega o te enviamos</li><li>Pago contra entrega o transferencia</li></ul></div>
+    <div class="tier hot"><p class="eyebrow">Recurrente</p><h3>Cadenas y HORECA</h3><p>Contrato semanal con precio estable.</p><ul><li>Malla de 1 kg / caja 10 kg / granel</li><li>Entrega programada en CDMX, GDL, MTY</li><li>Crédito 15–30 días tras alta</li></ul></div>
+    <div class="tier" id="exportacion"><p class="eyebrow">Internacional</p><h3>Exportación</h3><p>FOB McAllen, Laredo o puerto. Tráiler completo.</p><ul><li>Caja 40 lb, 1,100–1,400 cajas por tráiler</li><li>Certificado fitosanitario SENASICA (ePhyto)</li><li>Inocuidad GFSI y etiquetado PTI</li></ul></div>
+  </div>
+  <div class="steps">
+    <div><h3 style="font-size:20px">Cotiza</h3><p style="opacity:.8">Volumen, calibre, destino. Respuesta el mismo día.</p></div>
+    <div><h3 style="font-size:20px">Confirma</h3><p style="opacity:.8">Orden de compra y fotos de lote antes de cargar.</p></div>
+    <div><h3 style="font-size:20px">Empacamos</h3><p style="opacity:.8">Selección, lavado, encerado y calibrado.</p></div>
+    <div><h3 style="font-size:20px">Entregamos</h3><p style="opacity:.8">Rastreo de unidad y registro de temperatura.</p></div>
+  </div>
+</div></section>
+
+<section id="cotizar"><div class="wrap quote">
+  <div>
+    <p class="eyebrow">Cotizador</p>
+    <h2 style="font-size:clamp(36px,5vw,60px);font-weight:900;text-transform:uppercase;margin:14px 0 18px">Tu precio en minutos</h2>
+    <p>Llena el formulario y se abre WhatsApp con tu solicitud lista para enviar. Un ejecutivo confirma precio, disponibilidad y logística.</p>
+    <div class="why">
+      <div><i>✓</i><p><b>Precio del día.</b> El limón cambia de precio cada semana; cotizamos con mercado real.</p></div>
+      <div><i>✓</i><p><b>Fotos del lote.</b> Antes de cargar recibes evidencia de calibre y color.</p></div>
+      <div><i>✓</i><p><b>Factura CFDI 4.0</b> y documentación de exportación.</p></div>
+    </div>
+  </div>
+  <form id="qf" novalidate>
+    <label>Nombre<input name="nombre" required autocomplete="name"></label>
+    <label>Empresa<input name="empresa" autocomplete="organization"></label>
+    <label>Producto<select name="producto" id="prod"></select></label>
+    <label>Presentación<select name="pres"><option>Caja 40 lb (18.1 kg) exportación</option><option>Caja 20 kg nacional</option><option>Caja 10 kg</option><option>Malla 1 kg (retail)</option><option>Granel / arpilla</option></select></label>
+    <label>Cantidad<input name="cant" type="number" min="1" value="100" inputmode="numeric"></label>
+    <label>Unidad<select name="unidad"><option>cajas</option><option>toneladas</option><option>tráileres</option></select></label>
+    <label>Destino<input name="destino" placeholder="Ciudad, país"></label>
+    <label>Frecuencia<select name="freq"><option>Compra única</option><option>Semanal</option><option>Quincenal</option><option>Mensual</option></select></label>
+    <label class="full">Comentarios<textarea name="msg" rows="3" placeholder="Calibre preferido, incoterm, etiqueta privada…"></textarea></label>
+    <div class="est"><div><span class="note">Estimado orientativo*</span><br><b id="est">—</b></div><button class="btn g" type="submit">Enviar por WhatsApp</button></div>
+    <p class="note full">*Rango de referencia; el precio final depende del mercado semanal, calibre y flete. No es una oferta vinculante.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><img src="../logos/propuesta-a-corte.svg" alt="Puro Limón" style="height:64px;margin-left:-20px"><p style="margin-top:14px;opacity:.75;max-width:360px">Comercializadora mexicana de limón fresco para mayoreo, cadenas, HORECA y exportación.</p></div>
+  <div><h4>Contacto</h4><ul><li><a data-wa="Hola Puro Limón" href="#">WhatsApp ventas</a></li><li><a href="mailto:ventas@purolimon.mx">ventas@purolimon.mx</a></li><li>Martínez de la Torre, Veracruz</li></ul></div>
+  <div><h4>Explora</h4><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#mayoreo">Mayoreo</a></li><li><a href="#exportacion">Exportación</a></li><li><a href="../index.html">Manual de marca</a></li></ul></div>
+  <p class="legal">© 2026 Puro Limón. Todos los derechos reservados. Aviso de privacidad.</p>
+</div></footer>
+
+<a class="wa" data-wa="Hola Puro Limón, me interesa comprar limón." href="#" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.5 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+/* === CONFIGURACIÓN: cambia por el número real (formato internacional sin +) === */
+const WHATSAPP = "520000000000";
+const PRODUCTS = [
+  {id:"persa", name:"Limón persa", tag:"Más vendido", sci:"Citrus latifolia", cal:"110 · 150 · 175 · 200 · 230 · 250", pres:"Caja 40 lb, 20 kg, 10 kg, malla 1 kg", season:"Todo el año · pico jun–sep", ref:[14,26]},
+  {id:"mexicano", name:"Limón mexicano", tag:"Con semilla", sci:"Citrus aurantifolia", cal:"Chico · mediano · grande", pres:"Caja 20 kg, arpilla, granel", season:"Todo el año · Colima y Michoacán", ref:[16,32]},
+  {id:"organico", name:"Persa orgánico", tag:"Certificado", sci:"Citrus latifolia", cal:"150 · 175 · 200", pres:"Caja 40 lb, malla 1 kg", season:"Por programa", ref:[22,38]},
+  {id:"premium", name:"Premium Select", tag:"Retail", sci:"Selección color/jugo", cal:"175 · 200", pres:"Bolsa stand-up 12 pz", season:"Bajo contrato", ref:[24,40]},
+  {id:"industrial", name:"Industrial / jugo", tag:"Procesadores", sci:"Fruta fuera de calibre", cal:"Mixto", pres:"Granel, toneladas", season:"Todo el año", ref:[6,12]},
+  {id:"maquila", name:"Marca privada", tag:"Private label", sci:"Tu marca, nuestro empaque", cal:"A elegir", pres:"Caja y malla personalizadas", season:"Programa anual", ref:null}
+];
+const slice = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#C5F52A"/><circle cx="50" cy="50" r="35" fill="none" stroke="#102B20" stroke-width="6"/><path d="M50 50V15M50 50l30 17.5M50 50l30-17.5M50 50v35M50 50L20 67.5M50 50L20 32.5" stroke="#102B20" stroke-width="6" stroke-linecap="round"/></svg>`;
+const waLink = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+document.getElementById("cards").innerHTML = PRODUCTS.map(p => `
+  <article class="card"><div class="ph">${slice}</div><span class="tag">${p.tag}</span><h3>${p.name}</h3>
+  <dl><dt>Tipo</dt><dd>${p.sci}</dd><dt>Calibres</dt><dd>${p.cal}</dd><dt>Empaque</dt><dd>${p.pres}</dd><dt>Temporada</dt><dd>${p.season}</dd></dl>
+  <a class="btn" href="#cotizar" data-prod="${p.id}">Cotizar ${p.name.toLowerCase()}</a></article>`).join("");
+const sel = document.getElementById("prod");
+sel.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+document.querySelectorAll("[data-prod]").forEach(a => a.addEventListener("click", () => { sel.value = a.dataset.prod; est(); }));
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
+const f = document.getElementById("qf");
+/* Estimado: rangos MXN/kg de referencia — EDITAR cada semana con precio real */
+function est(){
+  const d = Object.fromEntries(new FormData(f)); const p = PRODUCTS.find(x => x.id === d.producto);
+  const kgPer = {"cajas": d.pres.includes("40 lb") ? 18.14 : d.pres.includes("20 kg") ? 20 : d.pres.includes("10 kg") ? 10 : 1, "toneladas":1000, "tráileres":20000}[d.unidad] || 1;
+  const kg = (+d.cant || 0) * kgPer; const out = document.getElementById("est");
+  if (!p.ref || !kg) { out.textContent = "A cotizar"; return; }
+  const fmt = n => n.toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  out.textContent = `${fmt(kg*p.ref[0])} – ${fmt(kg*p.ref[1])}`;
+}
+f.addEventListener("input", est); est();
+f.addEventListener("submit", e => {
+  e.preventDefault(); const d = Object.fromEntries(new FormData(f));
+  if (!d.nombre.trim()) { f.nombre.focus(); f.nombre.setCustomValidity("Escribe tu nombre"); f.nombre.reportValidity(); f.nombre.setCustomValidity(""); return; }
+  const p = PRODUCTS.find(x => x.id === d.producto).name;
+  const t = `*Solicitud de cotización — Puro Limón*\nNombre: ${d.nombre}\nEmpresa: ${d.empresa||"-"}\nProducto: ${p}\nPresentación: ${d.pres}\nCantidad: ${d.cant} ${d.unidad}\nDestino: ${d.destino||"-"}\nFrecuencia: ${d.freq}\nComentarios: ${d.msg||"-"}`;
+  window.open(waLink(t), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
