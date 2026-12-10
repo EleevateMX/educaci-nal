@@ -249,5 +249,6 @@ def opcion3():
     o.append(lot_box(x+46, 109, D, ("ELABORACIÓN:", "CLIENTE:"), off=21, bw=24))
     save("opcion-3-sello-cubeta-4L-19L-200x120", TW, TH, "".join(o), "Opción 3 · Sello · Etiqueta cubeta 4 L / 19 L", "")
 
-for fn in (opcion1, opcion2, opcion3): fn()
-print("ok")
+if __name__ == "__main__":
+    for fn in (opcion1, opcion2, opcion3): fn()
+    print("ok")

@@ -1,6 +1,6 @@
 // Exporta cada SVG de /imprenta a PDF vectorial al tamaño exacto (incluye sangrado).
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
-const dir = path.resolve(__dirname, '../imprenta');
+const dir = path.resolve(__dirname, process.argv[2] || '../imprenta');
 (async () => { const b = await chromium.launch();
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.svg'))) {
     const svg = fs.readFileSync(path.join(dir, f), 'utf8');
