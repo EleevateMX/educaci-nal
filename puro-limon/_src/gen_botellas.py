@@ -11,6 +11,7 @@ from gen_print import (text, lines, place, save, gs1_box, lot_box, Face,
 gp.OUT = os.path.join(gp.B, "imprenta", "botellas")
 os.makedirs(gp.OUT, exist_ok=True)
 SEAL = Face("Archivo.ttf", wght=800, wdth=100)
+SEALC = Face("Archivo.ttf", wght=900, wdth=72)
 
 # ---------------------------------------------------------------------------------
 # Datos nutrimentales. Base USDA por 100 g: 25 kcal, proteína 0.42 g, grasa 0.07 g,
@@ -78,20 +79,40 @@ def nutri(x, y, w, ml, fg, bg, size, lh):
     return "".join(o), h
 
 def sello(x, y, w, h, linea1="EXCESO", linea2="AZÚCARES"):
-    """Sello de advertencia NOM-051 (octágono negro, borde blanco). Ancho × alto según Apéndice A.
-    Reemplazar por el archivo oficial antes de imprimir si la imprenta lo exige."""
-    c = w * 0.29
-    def octa(x0, y0, ww, hh, cc):
-        return (f"M{x0 + cc:.2f} {y0:.2f}H{x0 + ww - cc:.2f}L{x0 + ww:.2f} {y0 + cc:.2f}V{y0 + hh - cc:.2f}"
-                f"L{x0 + ww - cc:.2f} {y0 + hh:.2f}H{x0 + cc:.2f}L{x0:.2f} {y0 + hh - cc:.2f}V{y0 + cc:.2f}Z")
-    b = w * 0.035
-    o = [f'<path d="{octa(x, y, w, h, c)}" fill="#000000"/>',
-         f'<path d="{octa(x + b, y + b, w - 2*b, h - 2*b, c - b*0.6)}" fill="none" stroke="#FFFFFF" stroke-width="{w * 0.025:.3f}"/>']
-    fs = w * 0.205
-    o.append(text(SEAL, linea1, x + w/2, y + h * 0.42, fs, "#FFFFFF", anchor="middle", maxw=w * 0.78))
-    o.append(text(SEAL, linea2, x + w/2, y + h * 0.42 + fs * 1.02, fs, "#FFFFFF", anchor="middle", maxw=w * 0.78))
-    o.append(f'<rect x="{x + w*0.2:.2f}" y="{y + h*0.71:.2f}" width="{w*0.6:.2f}" height="{w*0.012:.3f}" fill="#FFFFFF"/>')
-    o.append(text(SEAL, "SECRETARÍA DE SALUD", x + w/2, y + h * 0.80, w * 0.072, "#FFFFFF", anchor="middle", maxw=w * 0.66))
+    """Sello de advertencia NOM-051: octágono negro con filete blanco, leyenda en blanco y
+    «SECRETARÍA DE SALUD». Medida ancho × alto según Apéndice A (superficie principal)."""
+    def octa(x0, y0, ww, hh):
+        cc = ww * 0.293
+        return (f"M{x0 + cc:.3f} {y0:.3f}H{x0 + ww - cc:.3f}L{x0 + ww:.3f} {y0 + cc:.3f}V{y0 + hh - cc:.3f}"
+                f"L{x0 + ww - cc:.3f} {y0 + hh:.3f}H{x0 + cc:.3f}L{x0:.3f} {y0 + hh - cc:.3f}V{y0 + cc:.3f}Z")
+    b1, b2 = w * 0.045, w * 0.075            # filete blanco entre dos márgenes negros
+    o = [f'<path d="{octa(x, y, w, h)}" fill="#000000"/>',
+         f'<path d="{octa(x + b1, y + b1, w - 2*b1, h - 2*b1)}" fill="#FFFFFF"/>',
+         f'<path d="{octa(x + b2, y + b2, w - 2*b2, h - 2*b2)}" fill="#000000"/>']
+    tw = w * 0.72
+    fs = tw / SEALC.width(linea2, 1)         # mismo cuerpo para ambas líneas
+    o.append(text(SEALC, linea1, x + w/2, y + h * 0.415, fs, "#FFFFFF", anchor="middle"))
+    o.append(text(SEALC, linea2, x + w/2, y + h * 0.415 + fs * 0.98, fs, "#FFFFFF", anchor="middle"))
+    ly = y + h * 0.66
+    o.append(f'<rect x="{x + w*0.22:.3f}" y="{ly:.3f}" width="{w*0.56:.3f}" height="{w*0.016:.3f}" fill="#FFFFFF"/>')
+    o.append(text(SEAL, "SECRETARÍA DE SALUD", x + w/2, ly + w * 0.105, w * 0.075, "#FFFFFF", anchor="middle", maxw=w * 0.58))
+    return "".join(o)
+
+def rodaja(cx, cy, r):
+    """Rodaja de limón grande (estilo del logotipo A): cáscara, albedo y 8 gajos."""
+    import math
+    o = [f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r * 1.22:.2f}" fill="{G}" opacity=".07"/>',
+         f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r * 1.10:.2f}" fill="{G}" opacity=".08"/>',
+         f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r:.2f}" fill="{G}"/>',
+         f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r * 0.86:.2f}" fill="none" stroke="{D}" stroke-width="{r * 0.055:.2f}"/>',
+         f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r * 0.80:.2f}" fill="none" stroke="{C}" stroke-width="{r * 0.03:.2f}" opacity=".7"/>']
+    g = [f'<g stroke="{D}" stroke-width="{r * 0.05:.2f}" stroke-linecap="round">']
+    for i in range(8):
+        a = math.radians(-90 + 22.5 + i * 45)
+        g.append(f'<path d="M{cx + math.cos(a)*r*0.12:.2f} {cy + math.sin(a)*r*0.12:.2f}L{cx + math.cos(a)*r*0.74:.2f} {cy + math.sin(a)*r*0.74:.2f}"/>')
+    g.append('</g>')
+    o += g
+    o.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r * 0.1:.2f}" fill="{D}"/>')
     return "".join(o)
 
 KEEP = ["Consérvese congelado a -18 °C o menos.", "Descongelado, refrigere de 1 a 4 °C y consuma",
@@ -130,38 +151,56 @@ def etiqueta(nombre, titulo, TW, TH, panels, ml, vol, seal_wh, k):
     # ======================= FRENTE =======================
     cx = fx + fw / 2
     o.append(f'<rect x="{fx}" y="-3" width="{fw}" height="{TH + 6}" fill="#0B2018"/>')
-    # fila superior: lema a la izquierda, sello obligatorio arriba a la derecha
+    o.append(f'<clipPath id="cf{nombre}"><rect x="{fx}" y="-3" width="{fw}" height="{TH + 6}"/></clipPath>')
+    # sello obligatorio, arriba a la derecha, montado en una pestaña crema que cuelga del borde
     sw, sh = seal_wh
-    sx = fx + fw - M - sw + 1.5
-    o.append(sello(sx, top - 1.5, sw, sh))
-    ts = 2.55 * k; tl = ts * 1.32
+    pad = 1.6 * k
+    tabw = sw + 2 * pad
+    tx = fx + fw - M - tabw + 2.0
+    tab_b = top - 1.5 + sh + pad
+    o.append(f'<path d="M{tx:.2f} -3V{tab_b - 2.2:.2f}Q{tx:.2f} {tab_b:.2f} {tx + 2.2:.2f} {tab_b:.2f}H{tx + tabw - 2.2:.2f}'
+             f'Q{tx + tabw:.2f} {tab_b:.2f} {tx + tabw:.2f} {tab_b - 2.2:.2f}V-3Z" fill="{C}"/>')
+    o.append(sello(tx + pad, top - 1.5, sw, sh))
+    # lema a la izquierda, centrado con el sello
+    ts = 2.5 * k; tl = ts * 1.36
     ty = top - 1.5 + sh / 2 - tl + ts * 0.36
-    tw = sx - fx - M - 2
+    tw = tx - fx - M - 2.5
     for i, (t, col) in enumerate((("LA FRESCURA", C), ("TIENE", C), ("CARÁCTER", G))):
         o.append(text(H8, t, fx + M, ty + i * tl, ts, col, track=0.5 * k, maxw=tw))
-    # banda inferior eléctrica con contenido neto (dígitos ≥ 3.2 mm, NOM-030)
+    # banda inferior y rodaja que «amanece» sobre ella
     bh = 12.5 * k
-    o.append(f'<rect x="{fx}" y="{TH - bh:.2f}" width="{fw}" height="{bh + 3:.2f}" fill="{G}"/>')
-    o.append(text(H9, f"CONT. NET. {vol}", cx, TH - bh / 2 + 2.15, 4.8, D, anchor="middle", maxw=fw - 2 * M))
-    # cuerpo central repartido
+    hy = TH - bh
+    rr = fw * 0.25
+    o.append(f'<g clip-path="url(#cf{nombre})">{rodaja(cx, hy, rr)}</g>')
+    o.append(f'<rect x="{fx}" y="{hy:.2f}" width="{fw}" height="{bh + 3:.2f}" fill="{G}"/>')
+    o.append(f'<rect x="{fx}" y="{hy:.2f}" width="{fw}" height="{0.8 * k:.2f}" fill="#0B2018"/>')
+    o.append(text(H9, f"CONT. NET. {vol}", cx, TH - bh / 2 + 2.45, 4.8, D, anchor="middle", maxw=fw - 2 * M))
+    # cuerpo: logotipo + denominación (una sola vez) + atributos
     lw_logo = fw - 2 * M
     lh_logo = lw_logo * 250 / 910
-    iso = 21 * k
+    den = 3.35 * k
+    def denominacion(y):
+        t = "JUGO DE LIMÓN CONGELADO"
+        wt = H8.width(t, den, 0.42 * k)
+        r = (fw - 2 * M - wt) / 2 - 2.2
+        o2 = text(H8, t, cx, y + den * 0.75, den, C, anchor="middle", track=0.42 * k, maxw=fw - 2 * M)
+        if r > 2:
+            o2 += (f'<rect x="{fx + M:.2f}" y="{y + den*0.38:.2f}" width="{r:.2f}" height="0.3" fill="{G}"/>'
+                   f'<rect x="{fx + fw - M - r:.2f}" y="{y + den*0.38:.2f}" width="{r:.2f}" height="0.3" fill="{G}"/>')
+        return o2
     blocks = [
-        (lh_logo, lambda y: place("propuesta-a-corte.svg", fx + M, y, lw_logo, nombre + "L")),
-        (iso, lambda y: place("isotipo.svg", cx - iso / 2, y, iso, nombre + "I",
-                               recolor={'<rect width="200" height="200" rx="44" fill="#102B20"/>': ""})),
-        (12.0 * k, lambda y: text(H9, "JUGO DE LIMÓN", cx, y + 5.0 * k, 7.0 * k, G, anchor="middle", maxw=fw - 2 * M)
-                                   + text(H8, "C O N G E L A D O", cx, y + 5.4 * k + 1.6 * k + 2.9 * k, 3.4 * k, C, anchor="middle", maxw=fw - 2 * M)),
-        (4.6 * k, lambda y: text(H6, "100% LIMÓN · SIN CONSERVADORES · SIN ADITIVOS", cx, y + 3.9 * k, 1.75 * k, C, anchor="middle", track=0.22 * k, maxw=fw - 2 * M)),
+        (lh_logo * 0.6, lambda y: place("propuesta-a-corte.svg", fx + M, y - lh_logo * 0.07, lw_logo, nombre + "L")),
+        (den, denominacion),
+        (1.8 * k, lambda y: text(H6, "100% LIMÓN · SIN CONSERVADORES · SIN ADITIVOS", cx, y + 1.5 * k, 1.75 * k, G, anchor="middle", track=0.22 * k, maxw=fw - 2 * M)),
     ]
-    o.append(stack(blocks, top - 1.5 + sh + 3.6 * k, TH - bh - 4.0 * k))
+    o.append(stack(blocks, tab_b + 4.5 * k, hy - rr * 1.22 - 2.5 * k))
+    # (sin repeticiones: la denominación sólo aparece una vez en la portada)
 
     # ======================= PANEL IZQUIERDO =======================
-    o.append(text(H9, "JUGO DE LIMÓN CONGELADO", lx, top + 2.7 * k, 3.1 * k, G, maxw=lw))
-    o.append(text(T6, "INGREDIENTES:", lx, top + 7.0 * k, 2.05 * k, C))
-    o.append(text(T4, "Jugo de limón.", lx + T6.width("INGREDIENTES: ", 2.05 * k), top + 7.0 * k, 2.05 * k, C))
-    ty = top + 9.6 * k
+    o.append(text(H8, "INGREDIENTES", lx, top + 2.4 * k, 2.2 * k, G, track=0.35 * k))
+    o.append(text(T6, "Jugo de limón.", lx, top + 6.3 * k, 2.5 * k, C))
+    o.append(text(T4, "Sólo limón exprimido.", lx + lw, top + 6.3 * k, 1.85 * k, C, anchor="end"))
+    ty = top + 9.2 * k
     avail = bot - ty
     lh = avail / (10 + 6.3)
     size = min(lh * 0.66, 2.05 * max(k, 0.92))

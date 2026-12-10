@@ -11,6 +11,9 @@
   **Mide tu botella**: perímetro + 6 mm = ancho de la etiqueta; ajusta antes de mandar.
 - Material: BOPP blanco o transparente con adhesivo para congelación (freezer-grade).
 
+## Vista en botella
+`mockup-botellas.png` muestra ambas etiquetas montadas (sólo presentación, no se imprime).
+
 ## Tabla nutrimental (por 100 mL)
 | | Por 100 mL | Por porción (30 mL) |
 |---|---|---|
@@ -38,6 +41,7 @@ así que le corresponde **1 sello: EXCESO AZÚCARES**. No le toca «EXCESO CALOR
 
 - Tamaño del sello según superficie principal (NOM-030: 40 % del perímetro × alto):
   1 L ≈ 85 cm² → **2.0 × 2.22 cm** · 500 mL ≈ 56 cm² → **1.5 × 1.66 cm**.
+- El sello va sobre una pestaña crema que cuelga del borde superior: no tapa ni altera el sello, sólo lo separa del fondo oscuro.
 - El octágono está dibujado a la medida; si la imprenta o el verificador lo piden, sustitúyanlo por el archivo oficial.
 - Con sello no se pueden poner frases nutrimentales como «sin azúcar añadida» o «bajo en calorías».
   Por eso el frente dice **«Sin conservadores · Sin aditivos»** (es sobre ingredientes, no nutrimental).
