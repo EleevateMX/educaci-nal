@@ -50,7 +50,7 @@ def nutri(x, y, w, ml, fg, bg, size, lh):
     o = []
     rows100, rowsP = filas(1), filas(PORCION / 100)
     n = len(rows100)
-    h = lh * (n + 5.6) + 1.2
+    h = lh * (n + 6.3)
     o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h:.2f}" fill="{bg}" stroke="{fg}" stroke-width="0.3"/>')
     yy = y + lh * 1.05
     o.append(text(H8, "DECLARACIÓN NUTRIMENTAL", x + 1.2, yy, size * 1.12, fg, maxw=w - 2.4))
@@ -59,7 +59,7 @@ def nutri(x, y, w, ml, fg, bg, size, lh):
     yy += lh * 0.85
     o.append(text(T4, f"Porciones por envase: aprox. {round(ml / PORCION)}", x + 1.2, yy, size * 0.9, fg, maxw=w - 2.4))
     yy += lh * 0.95
-    o.append(text(T6, "Contenido energético por envase:", x + 1.2, yy, size * 0.95, fg))
+    o.append(text(T6, "Contenido energético por envase:", x + 1.2, yy, size * 0.95, fg, maxw=w - 2.4 - H8.width(energia(env_kcal), size * 0.95) - 2))
     o.append(text(H8, energia(env_kcal), c2, yy, size * 0.95, fg, anchor="end"))
     yy += lh * 0.55
     o.append(f'<rect x="{x}" y="{yy:.2f}" width="{w}" height="0.7" fill="{fg}"/>')
@@ -99,74 +99,97 @@ KEEP = ["Consérvese congelado a -18 °C o menos.", "Descongelado, refrigere de 
 MAKER = ["Elaborado por: ____________________________", "Domicilio: ________________________________",
          "__________________, Yuc., México. RFC: ____________"]
 
+def stack(blocks, y0, y1):
+    """Reparte bloques (alto, función(y)) entre y0 y y1 con el mismo aire entre cada uno."""
+    total = sum(h for h, _ in blocks)
+    gap = (y1 - y0 - total) / max(len(blocks) - 1, 1)
+    out, y = [], y0
+    for h, fn in blocks:
+        out.append(fn(y)); y += h + gap
+    return "".join(out)
+
+def seccion(x, w, titulo, cuerpo, k, fg=None):
+    """Encabezado eléctrico + filete + texto crema, alineados a la misma columna."""
+    hs, bs, lead = 2.2 * k, 1.85 * k, 2.55 * k
+    h = hs + 1.6 * k + lead * len(cuerpo)
+    def fn(y):
+        return (text(H8, titulo, x, y + hs * 0.78, hs, G, track=0.35 * k, maxw=w)
+                + f'<rect x="{x}" y="{y + hs + 0.35*k:.2f}" width="{w}" height="0.18" fill="{G}" opacity=".45"/>'
+                + lines(T4, cuerpo, x, y + hs + 1.6 * k + bs * 0.95, bs, lead, fg or C, maxw=w))
+    return h, fn
+
 def etiqueta(nombre, titulo, TW, TH, panels, ml, vol, seal_wh, k):
-    """panels = (fx, fw, rx): inicio y ancho del frente, inicio del panel derecho. k = escala vertical."""
-    fx, fw, rx = panels
-    lx, lw = 5, fx - 10
-    rw = TW - 6 - rx - 4
+    """panels = (fx, fw): inicio y ancho del frente. k = escala vertical (1 = 95 mm)."""
+    fx, fw = panels
+    M = 5.2                                   # margen interior de cada panel
+    lx, lw = M, fx - 2 * M
+    rx = fx + fw + M; rw = TW - 6 - rx - M    # 6 mm de traslape a la derecha
+    top, bot = 5.0, TH - 5.0
     o = [f'<rect x="-3" y="-3" width="{TW + 6}" height="{TH + 6}" fill="{D}"/>']
-    # trama sutil de rodajas en los paneles laterales
-    o.append(f'<rect x="{fx}" y="-3" width="{fw}" height="{TH + 6}" fill="#0C2219"/>')
 
-    # ---------------- FRENTE (superficie principal de exhibición) ----------------
+    # ======================= FRENTE =======================
+    cx = fx + fw / 2
+    o.append(f'<rect x="{fx}" y="-3" width="{fw}" height="{TH + 6}" fill="#0B2018"/>')
+    # fila superior: lema a la izquierda, sello obligatorio arriba a la derecha
     sw, sh = seal_wh
-    o.append(sello(fx + fw - sw - 3, 3.5, sw, sh))
-    logo_w = fw - sw - 8.5
-    o.append(place("propuesta-a-corte.svg", fx + 3, 3.5 + sh/2 - logo_w*250/910/2, logo_w, nombre + "L"))
-    y = 3.5 + sh + 4.8 * k
-    o.append(text(H8, "LA FRESCURA TIENE CARÁCTER", fx + fw/2, y, 2.25 * k, C, anchor="middle", track=0.45 * k, maxw=fw - 8))
-    iso = 25 * k
-    o.append(place("isotipo.svg", fx + fw/2 - iso/2, y + 1.8 * k, iso, nombre + "I",
-                   recolor={'<rect width="200" height="200" rx="44" fill="#102B20"/>': ""}))
-    y += iso + 7.2 * k
-    o.append(text(H9, "JUGO DE LIMÓN", fx + fw/2, y, 7.0 * k, G, anchor="middle", maxw=fw - 8))
-    y += 6.6 * k
-    o.append(text(H9, "CONGELADO", fx + fw/2, y, 5.2 * k, C, anchor="middle", maxw=fw - 8))
-    y += 3.0 * k
-    pw = fw - 22
-    o.append(f'<rect x="{fx + 11}" y="{y:.2f}" width="{pw}" height="{5.4 * k:.2f}" rx="{2.7 * k:.2f}" fill="{G}"/>')
-    o.append(text(H8, "100% JUGO DE LIMÓN", fx + fw/2, y + 3.75 * k, 2.3 * k, D, anchor="middle", track=0.3 * k, maxw=pw - 4))
-    y += 9.6 * k
-    o.append(text(H6, "SIN CONSERVADORES · SIN ADITIVOS", fx + fw/2, y, 2.0 * k, C, anchor="middle", track=0.25 * k, maxw=fw - 8))
-    # contenido neto: dígitos ≥ 3.2 mm (NOM-030, superficie de 32 a 161 cm²)
-    o.append(text(H9, f"CONT. NET. {vol}", fx + fw/2, TH - 4.2, 4.8, G, anchor="middle", maxw=fw - 8))
+    sx = fx + fw - M - sw + 1.5
+    o.append(sello(sx, top - 1.5, sw, sh))
+    ts = 2.55 * k; tl = ts * 1.32
+    ty = top - 1.5 + sh / 2 - tl + ts * 0.36
+    tw = sx - fx - M - 2
+    for i, (t, col) in enumerate((("LA FRESCURA", C), ("TIENE", C), ("CARÁCTER", G))):
+        o.append(text(H8, t, fx + M, ty + i * tl, ts, col, track=0.5 * k, maxw=tw))
+    # banda inferior eléctrica con contenido neto (dígitos ≥ 3.2 mm, NOM-030)
+    bh = 12.5 * k
+    o.append(f'<rect x="{fx}" y="{TH - bh:.2f}" width="{fw}" height="{bh + 3:.2f}" fill="{G}"/>')
+    o.append(text(H9, f"CONT. NET. {vol}", cx, TH - bh / 2 + 2.15, 4.8, D, anchor="middle", maxw=fw - 2 * M))
+    # cuerpo central repartido
+    lw_logo = fw - 2 * M
+    lh_logo = lw_logo * 250 / 910
+    iso = 21 * k
+    blocks = [
+        (lh_logo, lambda y: place("propuesta-a-corte.svg", fx + M, y, lw_logo, nombre + "L")),
+        (iso, lambda y: place("isotipo.svg", cx - iso / 2, y, iso, nombre + "I",
+                               recolor={'<rect width="200" height="200" rx="44" fill="#102B20"/>': ""})),
+        (12.0 * k, lambda y: text(H9, "JUGO DE LIMÓN", cx, y + 5.0 * k, 7.0 * k, G, anchor="middle", maxw=fw - 2 * M)
+                                   + text(H8, "C O N G E L A D O", cx, y + 5.4 * k + 1.6 * k + 2.9 * k, 3.4 * k, C, anchor="middle", maxw=fw - 2 * M)),
+        (4.6 * k, lambda y: text(H6, "100% LIMÓN · SIN CONSERVADORES · SIN ADITIVOS", cx, y + 3.9 * k, 1.75 * k, C, anchor="middle", track=0.22 * k, maxw=fw - 2 * M)),
+    ]
+    o.append(stack(blocks, top - 1.5 + sh + 3.6 * k, TH - bh - 4.0 * k))
 
-    # ---------------- PANEL IZQUIERDO: denominación, ingredientes, tabla ----------------
-    y = 8.2 * k
-    o.append(text(H9, "JUGO DE LIMÓN CONGELADO", lx, y, 3.0 * k, G, maxw=lw))
-    y += 4.4 * k
-    o.append(text(T6, "INGREDIENTES: Jugo de limón.", lx, y, 2.15 * k, C, maxw=lw))
-    y += 3.2 * k
-    o.append(text(T4, "Sin conservadores ni aditivos. Sólo limón exprimido.", lx, y, 1.85 * k, C, maxw=lw))
-    y += 2.4 * k
-    size, lh = 2.2 * max(k, 0.9), 3.05 * k
-    t, h = nutri(lx, y, lw, ml, D, C, size, lh)
+    # ======================= PANEL IZQUIERDO =======================
+    o.append(text(H9, "JUGO DE LIMÓN CONGELADO", lx, top + 2.7 * k, 3.1 * k, G, maxw=lw))
+    o.append(text(T6, "INGREDIENTES:", lx, top + 7.0 * k, 2.05 * k, C))
+    o.append(text(T4, "Jugo de limón.", lx + T6.width("INGREDIENTES: ", 2.05 * k), top + 7.0 * k, 2.05 * k, C))
+    ty = top + 9.6 * k
+    avail = bot - ty
+    lh = avail / (10 + 6.3)
+    size = min(lh * 0.66, 2.05 * max(k, 0.92))
+    t, h = nutri(lx, ty, lw, ml, D, C, size, lh)
     o.append(t)
-    o.append(text(H6, "HECHO EN MÉXICO · 100% LIMÓN MEXICANO", lx, min(y + h + 4.2 * k, TH - 3.6), 2.0 * k, G, track=0.2, maxw=lw))
 
-    # ---------------- PANEL DERECHO: conservación, uso, fabricante, códigos ----------------
-    y = 8.2 * k
-    o.append(f'<rect x="{rx}" y="{y - 4.4*k:.2f}" width="{rw}" height="{6.2*k:.2f}" rx="1" fill="{G}"/>')
-    o.append(text(H9, "MANTÉNGASE CONGELADO  -18 °C", rx + rw/2, y, 2.7 * k, D, anchor="middle", maxw=rw - 4))
-    y += 5.4 * k
-    o.append(lines(T4, KEEP, rx, y, 1.8 * k, 2.5 * k, C, maxw=rw))
-    y += 2.5 * k * len(KEEP) + 3.0 * k
-    o.append(text(H8, "MODO DE USO", rx, y, 2.4 * k, G, track=0.3))
-    y += 3.4 * k
-    o.append(lines(T4, ["Úselo igual que limón recién exprimido:",
-                        "aguas, cocteles, ceviches, marinados y postres."], rx, y, 1.8 * k, 2.5 * k, C, maxw=rw))
-    y += 2.5 * k * 2 + 2.6 * k
-    o.append(lines(T4, MAKER, rx, y, 1.65 * k, 2.3 * k, C, maxw=rw))
-    y += 2.3 * k * len(MAKER) + 1.5 * k
-    gw, gh = 31 * k, 16 * k
-    gy = TH - 7 - gh
-    # emblema de la palma centrado en el hueco entre el fabricante y los códigos
-    eh = gy - 2.5 * k - y
-    ew = eh * 240 / 300
-    o.append(place("palma-emblema.svg", rx + rw/2 - ew/2, y, ew, nombre + "P"))
-    o.append(gs1_box(rx, gy, gw, gh, D))
-    o.append(lot_box(rx + gw + 2.5, gy + 5 * k, C, ("LOTE", "CAD."), off=8, bw=rw - gw - 2.5 - 8.5))
-    o.append(text(T4, "purolimon.mx · WhatsApp +52 ___ ___ ____", rx, TH - 3.6, 1.75 * k, C, maxw=rw))
+    # ======================= PANEL DERECHO =======================
+    ph = 6.4 * k
+    o.append(f'<rect x="{rx}" y="{top - 1.0:.2f}" width="{rw}" height="{ph:.2f}" rx="{ph/2:.2f}" fill="{G}"/>')
+    o.append(text(H9, "MANTÉNGASE CONGELADO · -18 °C", rx + rw / 2, top - 1.0 + ph / 2 + 1.0 * k, 2.5 * k, D, anchor="middle", maxw=rw - 5))
+    gw, gh = 30 * k, 15 * k
+    secs = [
+        seccion(rx, rw, "CONSERVACIÓN", ["Consérvese congelado a -18 °C o menos.",
+                                          "Descongelado, refrigere de 1 a 4 °C y consúmase",
+                                          "antes de 5 días. No se vuelva a congelar."], k),
+        seccion(rx, rw, "MODO DE USO", ["Agite antes de usar. Úselo igual que limón",
+                                         "recién exprimido: aguas, cocteles, ceviches,",
+                                         "marinados y postres."], k),
+        seccion(rx, rw, "ELABORADO POR", ["Razón social: ____________________________",
+                                           "Domicilio: _______________________________",
+                                           "______________, Yuc., México · RFC: __________"], k),
+        (gh, lambda y: gs1_box(rx, y, gw, gh, D)
+                       + lot_box(rx + gw + 3, y + gh * 0.36, C, ("LOTE", "CAD."), off=8, bw=rw - gw - 3 - 8)),
+    ]
+    o.append(stack(secs, top - 1.0 + ph + 4.2 * k, bot - 4.6 * k))
+    o.append(text(H6, "HECHO EN MÉXICO", rx, bot, 1.9 * k, G, track=0.35 * k))
+    o.append(text(T4, "purolimon.mx · WhatsApp +52 ___ ___ ____", rx + rw, bot, 1.75 * k, C, anchor="end", maxw=rw * 0.6))
+
     guides = (f'<path d="M{fx} 0V{TH}M{fx + fw} 0V{TH}" stroke="#00AEEF" stroke-dasharray="0.6 0.8"/>'
               f'<rect x="{TW - 6}" y="0" width="6" height="{TH}" stroke="#FF8800"/>')
     save(nombre, TW, TH, "".join(o), titulo, guides)
@@ -175,9 +198,9 @@ def etiqueta(nombre, titulo, TW, TH, panels, ml, vol, seal_wh, k):
 if __name__ == "__main__":
     # 1 L: botella PET redonda ~ Ø 73 mm → perímetro ≈ 224 mm + 6 mm de traslape.
     etiqueta("etiqueta-1L-230x95", "Puro Limón · Etiqueta botella 1 L", 230, 95,
-             (75, 80, 161), 1000, "1 L", (20, 22.2), 1.0)
+             (75, 80), 1000, "1 L", (20, 22.2), 1.0)
     # 500 mL: botella PET redonda ~ Ø 65 mm → perímetro ≈ 204 mm + 6 mm de traslape.
     etiqueta("etiqueta-500mL-210x80", "Puro Limón · Etiqueta botella 500 mL", 210, 80,
-             (69, 70, 145), 500, "500 mL", (15, 16.6), 0.84)
+             (69, 70), 500, "500 mL", (15, 16.6), 0.84)
     print(f"azúcares: {PCT_AZ:.1f}% de la energía ({KCAL_AZ:.1f} kcal/100 mL)")
     for f in (1, PORCION / 100): print(filas(f))
